@@ -509,7 +509,9 @@ class Video2GIFWindow(QWidget):
         self.btn_load.clicked.connect(self._pick_video)
         self.btn_preview = QPushButton("预览 GIF（临时文件）")
         self.btn_preview.clicked.connect(self._preview_gif)
-        self.btn_preview.setToolTip("按当前设置生成短预览，不替换导出路径")
+        self.btn_preview.setToolTip(
+            "与「导出 GIF」使用相同的选区、时长与编码参数；下方区域仅为缩小展示。"
+        )
         self.btn_export = QPushButton("导出 GIF…")
         self.btn_export.clicked.connect(self._export_gif)
         row_btn.addWidget(self.btn_load)
@@ -521,7 +523,7 @@ class Video2GIFWindow(QWidget):
         self.preview_movie_label.setMinimumHeight(160)
         self.preview_movie_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.preview_movie_label.setStyleSheet("QLabel { background: #f5f5f5; border: 1px solid #ddd; }")
-        self.preview_movie_label.setScaledContents(False)
+        self.preview_movie_label.setScaledContents(True)
         layout.addWidget(self.preview_movie_label)
 
         layout.addStretch()

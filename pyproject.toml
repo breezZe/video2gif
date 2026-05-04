@@ -1,0 +1,16 @@
+[project]
+name = "video2gif_sdf"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyqt6>=6.11.0",
+]
+
+[project.scripts]
+video2gif = "video2gif:main"
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple"
+default = true
